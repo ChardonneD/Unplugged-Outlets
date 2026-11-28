@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import Home from "./pages/Home";
+import Footer from "./components/footer";
+import Home from "./pages/home";
 import Shop from "./pages/Shop";
 import FreeSample from "./pages/FreeSample";
 

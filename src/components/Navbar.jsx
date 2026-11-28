@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Pencil, Menu, X, Instagram } from "lucide-react";
+import { Pencil, Menu, X, Camera } from "lucide-react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -51,7 +51,7 @@ export default function Navbar() {
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-full border border-ink hover:bg-ink hover:text-white transition"
           >
-            <Instagram className="w-4 h-4" />
+            <Camera className="w-4 h-4" />
             <span>@handle</span>
           </a>
         </nav>
