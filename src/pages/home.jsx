@@ -41,7 +41,7 @@ export default function Home() {
             {/* Diagonal Anti-Piracy Watermark Overlay */}
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center -rotate-12 opacity-20">
               <span className="text-2xl font-bold tracking-widest uppercase text-zinc-800 border-2 border-zinc-800 px-4 py-1">
-                @[InstagramHandle] • PREVIEW
+                @unpluggedprints • PREVIEW
               </span>
             </div>
 

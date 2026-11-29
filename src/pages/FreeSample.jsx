@@ -1,17 +1,9 @@
-import { useState } from "react";
 import { Download, CheckCircle2, Printer, FileText } from "lucide-react";
 
+const FREE_SAMPLE_PDF_URL =
+  import.meta.env.VITE_FREE_SAMPLE_PDF_URL || "/free-sampler.pdf";
+
 export default function FreeSample() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    // Connect to Formspree, ConvertKit, or MailerLite endpoint here
-    setSubmitted(true);
-  };
-
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-16">
       {/* Lead Magnet Capture Box */}
@@ -23,45 +15,22 @@ export default function FreeSample() {
           Try a Screen-Free Sample Before You Buy
         </h1>
         <p className="text-zinc-600 leading-relaxed mb-6">
-          Want to see how crisp our 300 DPI line art looks on your home printer?
-          Enter your email below to receive a complimentary 2-page PDF sampler
-          (1 winter coloring sheet + 1 mini word search) and get notified when
-          new seasonal booklets drop.
+          Open the complimentary two-page PDF sampler to preview the coloring
+          sheet and mini word search. Print it now or download a copy for later.
         </p>
 
-        {submitted ? (
-          <div className="bg-sage/10 border border-sage text-sage rounded-xl p-5 flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-            <div className="text-sm">
-              <p className="font-bold">Your sample pack is on the way!</p>
-              <p className="mt-1">
-                Check <strong>{email}</strong> for your instant 300 DPI PDF
-                download link.
-              </p>
-            </div>
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSubmit}
-            className="flex flex-col sm:flex-row gap-3 max-w-lg"
-          >
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="flex-1 px-4 py-3 rounded-lg border border-zinc-300 focus:outline-none focus:border-ink text-sm"
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 bg-ink text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-zinc-800 transition"
-            >
-              <Download className="w-4 h-4" />
-              <span>Send Free Sampler</span>
-            </button>
-          </form>
-        )}
+        <a
+          href={FREE_SAMPLE_PDF_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 bg-ink text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-zinc-800 transition"
+        >
+          <Download className="w-4 h-4" />
+          <span>Open Free PDF Sampler</span>
+        </a>
+        <p className="mt-3 text-xs text-zinc-500">
+          Opens in a new tab with your browser’s print and download controls.
+        </p>
       </section>
 
       {/* Home Printing Settings Guide */}
@@ -111,7 +80,7 @@ export default function FreeSample() {
             </li>
             <li>
               <strong>Need bulk event licensing?</strong> Message{" "}
-              <strong>@[InstagramHandle]</strong> for custom church, camp, or
+              <strong>@unpluggedprints</strong> for custom church, camp, or
               senior center rates.
             </li>
           </ul>
