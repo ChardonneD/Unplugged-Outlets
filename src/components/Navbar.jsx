@@ -22,7 +22,7 @@ export default function Navbar() {
           </div>
           <div>
             <span className="font-serif font-bold text-lg tracking-tight block leading-none">
-              [Brand Name]
+              Unplugged Outlets
             </span>
             <span className="text-[11px] uppercase tracking-widest text-zinc-500">
               Screen-Free Printables
@@ -46,13 +46,13 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href="https://instagram.com/yourhandle"
+            href="https://instagram.com/unpluggedprints"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-full border border-ink hover:bg-ink hover:text-white transition"
           >
             <Camera className="w-4 h-4" />
-            <span>@handle</span>
+            <span>@unpluggedprints</span>
           </a>
         </nav>
 

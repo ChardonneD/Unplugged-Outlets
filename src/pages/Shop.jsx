@@ -4,6 +4,95 @@ import { Check, ExternalLink } from "lucide-react";
 
 const CATEGORIES = ["All", "Booklets", "Coloring Pages", "Word Searches"];
 
+function ProductPreview({ product }) {
+  const isMandala = product.id === "snowflake-mandala-pack";
+  const isKidsPack = product.id === "cozy-winter-kids-pack";
+  const isWordSearch = product.id === "december-word-search-bundle";
+
+  return (
+    <div
+      role="img"
+      aria-label={`Illustrative preview for ${product.title}`}
+      className="mb-6 flex h-48 items-center justify-center overflow-hidden rounded-xl bg-[#f2f0e9] p-4"
+    >
+      <div className="relative flex h-full w-full max-w-sm items-center justify-center">
+        <div className="absolute left-1/2 top-1/2 h-36 w-28 -translate-x-[62%] -translate-y-1/2 rotate-[-8deg] rounded-sm border border-zinc-200 bg-white p-3 shadow-sm">
+          <div className="h-full border border-zinc-200 p-2 text-center">
+            <div className="mx-auto mb-2 h-1 w-8 rounded bg-sage/40" />
+            {isWordSearch ? (
+              <div className="grid grid-cols-6 gap-px text-[5px] leading-none text-zinc-700">
+                {"WINTERCOZYFROSTBAKINGSNOW"
+                  .split("")
+                  .map((letter, index) => <span key={index}>{letter}</span>)}
+              </div>
+            ) : isMandala ? (
+              <svg viewBox="0 0 100 100" className="mx-auto h-16 w-16" aria-hidden="true">
+                <g fill="none" stroke="#18181b" strokeWidth="1.5">
+                  {Array.from({ length: 8 }, (_, index) => (
+                    <ellipse
+                      key={index}
+                      cx="50"
+                      cy="31"
+                      rx="8"
+                      ry="20"
+                      transform={`rotate(${index * 45} 50 50)`}
+                    />
+                  ))}
+                  <circle cx="50" cy="50" r="8" />
+                  <circle cx="50" cy="50" r="3" />
+                </g>
+              </svg>
+            ) : isKidsPack ? (
+              <svg viewBox="0 0 100 100" className="mx-auto h-16 w-16" aria-hidden="true">
+                <g fill="none" stroke="#18181b" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3">
+                  <path d="M25 42h50l-5 38H30zM22 35h56v8H22zM75 48h7a10 10 0 0 1 0 20h-9" />
+                  <path d="M39 32c-5-7 5-8 0-15M53 32c-5-7 5-8 0-15M67 32c-5-7 5-8 0-15" />
+                  <circle cx="43" cy="56" r="2" fill="#18181b" />
+                  <circle cx="58" cy="56" r="2" fill="#18181b" />
+                  <path d="M44 67q7 7 14 0" />
+                </g>
+              </svg>
+            ) : (
+              <>
+                <p className="font-serif text-[8px] font-bold leading-tight">
+                  Winter Activity
+                </p>
+                <svg viewBox="0 0 100 70" className="mx-auto mt-1 h-12 w-14" aria-hidden="true">
+                  <path d="M50 8 24 58h52L50 8Zm0 17L33 58h34L50 25Zm0 17L42 58h16L50 42Z" fill="none" stroke="#18181b" strokeWidth="2" />
+                  <path d="M50 8v50M24 58h52" stroke="#18181b" strokeWidth="2" />
+                </svg>
+                <div className="mx-auto mt-1 h-px w-12 bg-zinc-300" />
+                <div className="mx-auto mt-1 h-px w-9 bg-zinc-200" />
+              </>
+            )}
+          </div>
+        </div>
+        <div className="absolute left-1/2 top-1/2 h-36 w-28 translate-x-[2%] -translate-y-1/2 rotate-[7deg] rounded-sm border border-zinc-200 bg-white p-3 shadow-sm">
+          <div className="h-full border border-zinc-200 p-2">
+            <div className="mb-2 h-1 w-10 rounded bg-clay/40" />
+            {isWordSearch ? (
+              <div className="space-y-1">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <div key={index} className="h-px bg-zinc-200" />
+                ))}
+              </div>
+            ) : (
+              <>
+                <div className="h-1 w-full rounded bg-zinc-100" />
+                <div className="mt-1 h-1 w-4/5 rounded bg-zinc-100" />
+                <div className="mt-3 flex justify-center">
+                  <span className="h-10 w-10 rounded-full border border-zinc-300" />
+                </div>
+                <div className="mx-auto mt-2 h-1 w-8 rounded bg-zinc-100" />
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Shop() {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
@@ -49,6 +138,8 @@ export default function Shop() {
             className="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-ink transition"
           >
             <div>
+              <ProductPreview product={product} />
+
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-sage/10 text-sage">
                   {product.badge}

@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="border-t border-zinc-200 bg-white mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
         <div>
-          <h3 className="font-serif font-bold text-base mb-2">[Brand Name]</h3>
+          <h3 className="font-serif font-bold text-base mb-2">Unplugged Outlets</h3>
           <p className="text-zinc-600 leading-relaxed">
             Low-ink, print-at-home coloring books and word searches built to
             replace screen time with analog calm for every generation at the
@@ -41,7 +41,7 @@ export default function Footer() {
             Copyright & Licensing
           </h4>
           <p className="text-zinc-600 text-xs leading-relaxed">
-            © {new Date().getFullYear()} [Brand Name]. All digital files are
+            © {new Date().getFullYear()} Unplugged Outlets. All digital files are
             licensed for Personal & Single-Classroom print use only. Digital
             redistribution or resale is strictly prohibited.
           </p>
